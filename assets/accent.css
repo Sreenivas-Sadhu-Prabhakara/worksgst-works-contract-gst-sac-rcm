@@ -1,0 +1,7 @@
+:root{--tool:#0369a1}
+.breakdown td.lft{text-align:left;font-family:var(--sans)}
+.rcm-v{font-size:1.4rem;line-height:1.2}
+.hint.tight{margin-top:0}
+.rnote{font-size:.9rem;color:var(--ink-2);margin:10px 0 0}
+.rnote.warn{color:var(--tool-text);font-weight:600}
+.cite{font-size:.8rem;color:var(--ink-3);font-family:var(--mono);margin:8px 0 0}

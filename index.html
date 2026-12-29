@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>WorksGST — works-contract GST, SAC &amp; reverse-charge finder · Open MSME</title>
+  <meta name="description" content="Find the SAC code, GST rate, input-credit position and reverse-charge status for a construction works contract in India — a free decision tool for civil contractors and sub-contractors.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="WorksGST — works-contract GST, SAC & reverse-charge finder · Open MSME">
+  <meta property="og:description" content="Pick your role and the type of work; get the SAC code, GST rate, ITC and reverse-charge position with the notification each comes from.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">worksgst</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Construction · India</div>
+        <h1>Works-contract GST, SAC &amp; reverse-charge finder</h1>
+        <p class="lede">Pick your role and the kind of work. Get the SAC code, the GST rate, whether input credit is available and whether reverse charge applies — each shown with the notification it comes from.</p>
+        <div class="who">
+          <span class="pill">Civil contractors</span>
+          <span class="pill">Sub-contractors</span>
+          <span class="pill reg">SAC 9954</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note" role="note">
+        A guide to help you invoice correctly — <strong>not a filing authority</strong>. GST rates and the reverse-charge list change often. Confirm the SAC code and rate against the current notification before you raise an invoice or claim credit.
+      </div>
+
+      <div class="cols calc">
+        <section class="card">
+          <h2>Classify your supply</h2>
+
+          <div class="field">
+            <label for="role">Who are you in this supply?</label>
+            <div class="inp">
+              <select id="role">
+                <option value="contractor">A works contractor / sub-contractor (I supply a works-contract service)</option>
+                <option value="promoter">A promoter / developer (I sell constructed apartments to buyers)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="kind">Type of work</label>
+            <div class="inp">
+              <select id="kind"><!-- options filled from the data by app.js --></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="supplydate">Date of supply <span class="hint">the rate depends on it</span></label>
+            <div class="inp">
+              <input type="date" id="supplydate">
+            </div>
+          </div>
+        </section>
+
+        <section class="card sticky">
+          <h2>Result</h2>
+          <div class="result-primary">
+            <div class="k">GST rate · SAC <span id="r-sac">—</span></div>
+            <div class="v" id="r-rate">—</div>
+            <div class="sub" id="r-split">—</div>
+          </div>
+
+          <table class="breakdown">
+            <tbody>
+              <tr><td>Supply</td><td class="lft" id="r-label">—</td></tr>
+              <tr><td>Charge mechanism</td><td class="lft" id="r-charge">—</td></tr>
+              <tr><td>Input tax credit</td><td class="lft" id="r-itc">—</td></tr>
+            </tbody>
+          </table>
+
+          <p class="rnote" id="r-note"></p>
+          <p class="rnote warn" id="r-datenote"></p>
+          <p class="rnote" id="r-itcdetail"></p>
+          <p class="cite" id="r-cite"></p>
+          <p class="cite" id="r-unverified" hidden><strong>Unverified:</strong> the exact clause for this figure could not be confirmed — check the current notification before you rely on it.</p>
+
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="cols calc">
+        <section class="card">
+          <h2>Reverse-charge quick check</h2>
+          <p class="hint tight">You are a registered contractor paying for a purchase. Does reverse charge put the GST on you?</p>
+          <div class="field">
+            <label for="rcmkind">What are you paying for?</label>
+            <div class="inp">
+              <select id="rcmkind"><!-- options filled by app.js --></select>
+            </div>
+          </div>
+        </section>
+
+        <section class="card sticky">
+          <h2>Reverse-charge result</h2>
+          <div class="result-primary">
+            <div class="k">Who pays the GST?</div>
+            <div class="v rcm-v" id="rcm-verdict">—</div>
+          </div>
+          <p class="rnote" id="rcm-label"></p>
+          <p class="rnote" id="rcm-who"></p>
+          <p class="cite" id="rcm-cite"></p>
+          <p class="cite" id="rcm-unverified" hidden><strong>Unverified:</strong> confirm this entry and its serial against the current reverse-charge notification.</p>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How this tool decides</h2>
+        <p>A <strong>works contract</strong> under GST is a composite supply of goods and services for construction, repair, fitting-out or alteration of immovable property. It is classified under service accounting code <strong>9954</strong>. After the rate rationalisation of 22 September 2025 the old 12% slab was removed: a works-contract service now carries <strong>18% GST</strong> (9% CGST + 9% SGST, or 18% IGST inter-state), whether the client is a government body or a private party, and whether you are the main contractor or a sub-contractor.</p>
+        <p>The concessional <strong>1% and 5%</strong> rates you may have heard of belong to a different supply: a <strong>promoter selling finished apartments</strong> to buyers (affordable 1%, other residential 5%, after the deemed one-third deduction for land) — and those rates come <strong>without input tax credit</strong>. If you are a contractor building that project for the promoter, you still charge 18%. Keep the two apart.</p>
+        <p>A works-contract supply is <strong>forward charge</strong>: you charge the GST and pay it to the government. <strong>Reverse charge</strong> is separate — it moves the GST onto the buyer only for specifically notified supplies (a goods transport agency, an advocate's services, commercial rent from an unregistered landlord, and so on). It is <em>not</em> triggered merely because a seller is unregistered. Use the reverse-charge quick check above for your purchases.</p>
+
+        <details class="assumptions">
+          <summary>Worked example (made-up figures, to show the shape)</summary>
+          <p>A civil contractor in Karnataka builds a private commercial warehouse and raises a works-contract bill of <strong>₹10,00,000</strong>, dated 1 December 2026.</p>
+          <ul>
+            <li>SAC <strong>9954</strong>, rate <strong>18%</strong> → GST ₹1,80,000 (CGST ₹90,000 + SGST ₹90,000).</li>
+            <li><strong>Forward charge</strong>: the contractor collects ₹11,80,000 from the client and pays ₹1,80,000 to the government.</li>
+            <li>The <strong>client</strong> can claim that ₹1,80,000 as input credit only if the warehouse is used to make a further works-contract supply or is plant &amp; machinery; otherwise it is blocked under Section 17(5)(c)/(d).</li>
+          </ul>
+          <p>These numbers are illustrative. Enter your own case above.</p>
+        </details>
+
+        <details class="assumptions">
+          <summary>Rates, codes and the notifications they come from</summary>
+          <p>Every rate here lives in one editable file (<code>assets/core.js</code>), each tagged with its notification. The figures below reflect the position after 22 September 2025, verified against public sources on 22 December 2026. Rules change — re-check before filing.</p>
+          <table class="breakdown">
+            <tbody>
+              <tr><td>Works contract (contractor / sub-contractor), SAC 9954</td><td>18%</td></tr>
+              <tr><td>Promoter — affordable residential apartment</td><td>1%, no ITC</td></tr>
+              <tr><td>Promoter — other residential apartment</td><td>5%, no ITC</td></tr>
+              <tr><td>Promoter — commercial in a non-RREP project</td><td>18% with ITC</td></tr>
+            </tbody>
+          </table>
+          <p>Sources: Notification 11/2017-Central Tax (Rate) serial 3, as amended by 15/2025; Notification 3/2019 for apartments; Notifications 13/2017 (services) and 4/2017 (goods) for reverse charge. Full URLs and dates are in the README.</p>
+        </details>
+
+        <div class="note">WorksGST is part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — free tools for micro and small businesses in India and the Philippines. Nothing you type leaves your browser.</div>
+
+        <p class="hint">Related construction tools: <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">RAbill</a>, QuickQuote, RebarCalc, MixMate, TileTally and more are listed on the Open MSME hub.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
