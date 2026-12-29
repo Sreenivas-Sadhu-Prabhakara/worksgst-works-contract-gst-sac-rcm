@@ -71,6 +71,26 @@ test("date of supply drives the regime", () => {
   assert.notEqual(old.dateNote, "");
 });
 
+// Vector 5b: a missing/blank date must NOT be treated as a pre-cutover supply.
+// Clearing the date field used to assert "dated BEFORE 22 Sep 2025" falsely.
+test("a missing date is not stamped as a pre-cutover supply", () => {
+  for (const d of ["", null, undefined, "2025-9-2"]) {
+    const r = W.classifySupply("contractor", "commercial", d);
+    assert.doesNotMatch(r.dateNote || "", /BEFORE 22 Sep 2025/, "date=" + d);
+    assert.match(r.dateNote, /Enter the date of supply/);
+  }
+  // A real pre-cutover date still warns.
+  assert.match(W.classifySupply("contractor", "government", "2025-09-21").dateNote, /BEFORE 22 Sep 2025/);
+});
+
+// Vector 4b: the GTA reverse-charge note must not tell the recipient they get no input
+// credit — the recipient can claim the RCM tax; the no-ITC condition binds the GTA.
+test("GTA reverse-charge note does not deny the recipient input credit", () => {
+  const r = W.rcmLookup("gta");
+  assert.equal(r.rcm, true);
+  assert.doesNotMatch(r.who, /no ITC on that/i);
+});
+
 // Vector 6: works-contract and construction supplies are forward charge (not RCM).
 test("works-contract supply is forward charge", () => {
   const r = W.classifySupply("contractor", "government", TODAY);

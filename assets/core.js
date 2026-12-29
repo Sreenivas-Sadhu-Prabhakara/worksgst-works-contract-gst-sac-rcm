@@ -74,7 +74,7 @@
   var RCM = {
     gta: {
       label: "Goods transport agency (road transport of goods), GTA not paying forward at 12%",
-      rcm: true, who: "You (the registered recipient) pay GST under reverse charge (typically 5%, no ITC on that 5%).",
+      rcm: true, who: "You (the registered recipient) pay GST under reverse charge (typically at 5%). The no-input-credit condition binds the GTA, not you — subject to the usual rules you can claim the RCM tax you pay as input credit.",
       cite: "Notn 13/2017-CT(Rate), serial 1", verified: false
     },
     legal: {
@@ -139,7 +139,9 @@
     var e = table[kind];
     if (!e) return { error: "Choose the type of work." };
 
-    var current = isCurrent(date);
+    // A missing/malformed date is NOT a pre-cutover date: don't stamp it historic.
+    var hasDate = typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date);
+    var current = hasDate ? isCurrent(date) : true;
     var itc, itcDetail;
     if (role === "contractor") {
       itc = "conditional";
@@ -171,7 +173,9 @@
       cite: cite,
       verified: e.verified,
       current: current,
-      dateNote: current ? "" : "This supply is dated BEFORE 22 Sep 2025 — the old regime applied and some government/earthwork works contracts were 12%. Verify the rate for this date against the notification in force then."
+      dateNote: !hasDate
+        ? "Enter the date of supply. The rate shown is the one in force since 22 Sep 2025; a supply before that date may be rated differently."
+        : current ? "" : "This supply is dated BEFORE 22 Sep 2025 — the old regime applied and some government/earthwork works contracts were 12%. Verify the rate for this date against the notification in force then."
     };
   }
 
